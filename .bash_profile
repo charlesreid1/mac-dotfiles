@@ -47,7 +47,8 @@ PATH="$HOME/.local/bin:$HOME/bin:$HOME/scripts:$HOMEBREW_PREFIX/opt/coreutils/li
 export PYENV_ROOT="$HOME/.pyenv"
 PATH="$PYENV_ROOT/bin:$PATH"
 if command -v pyenv >/dev/null 2>&1; then
-    eval "$(pyenv init --path)"
+    # --no-rehash: run `pyenv rehash` by hand after installing a Python or a package with scripts.
+    eval "$(pyenv init --path --no-rehash)"
 fi
 
 # Machine-specific environment precedes aliases so local API keys are available.

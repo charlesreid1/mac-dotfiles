@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 
+alias pony='echo "channel ponytail: @/Users/creid/tmp/ponytail/skills/ponytail/SKILL.md"'
+alias deslop='echo "use deslop: @/Users/creid/tmp/deslop/SKILL.md"'
 
 git() {
     if [[ $@ == "push origin master" ]]; then
