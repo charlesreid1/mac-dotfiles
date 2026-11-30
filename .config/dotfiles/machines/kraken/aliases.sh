@@ -20,3 +20,9 @@ alias omo-pm="command cp ~/code/oh-my-openagent-config/personal-multi.json ~/.co
 alias omo-pb="command cp ~/code/oh-my-openagent-config/personal-budget.json ~/.config/opencode/oh-my-openagent.json && echo 'omo: personal-budget'"
 
 alias council="OPENCODE_CONFIG_DIR=$HOME/code/opencode-config/bedrock-council-markdown-bio opencode --pure"
+
+# Ponytail and deslop skill shortcuts.
+alias pony='echo "channel ponytail: @/Users/charles/code/ponytail/skills/ponytail/SKILL.md"'
+alias deslop='echo "use deslop: @/Users/charles/code/deslop/SKILL.md"'
+alias qedit='echo "use qedit: @/Users/charles/code/deslop/qedit/SKILL.md"'
+alias voice='echo "use voice: @/Users/charles/code/deslop/voice/SKILL.md"'
