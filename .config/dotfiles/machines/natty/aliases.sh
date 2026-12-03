@@ -1,3 +1,8 @@
+# skill aliases
+alias pony='echo   "channel ponytail: @/Users/creid/charlesreid1/ponytail/skills/ponytail/SKILL.md"'
+alias deslop='echo "use deslop: @/Users/creid/charlesreid1/deslop/SKILL.md"'
+alias qedit='echo  "use deslop: @/Users/creid/charlesreid1/deslop/qedit/SKILL.md"'
+
 # Corporate AI tools (formerly on natera).
 alias aws-claude="echo 'use claude-aws' && ANTHROPIC_MODEL='us.anthropic.claude-opus-5-5[1m]' aws-vault exec claude -- claude --settings ~/.claude/contexts/natera/settings.json"
 

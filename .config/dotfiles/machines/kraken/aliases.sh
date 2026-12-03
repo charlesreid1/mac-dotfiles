@@ -1,3 +1,8 @@
+# skill aliases
+alias pony='echo   "channel ponytail: @/Users/charles/code/ponytail/skills/ponytail/SKILL.md"'
+alias deslop='echo "use deslop: @/Users/charles/code/deslop/SKILL.md"'
+alias qedit='echo  "use qedit: @/Users/charles/code/deslop/qedit/SKILL.md"'
+
 # Personal AI tools (formerly on main).
 alias oc='opencode'
 alias astra='opencode --model openrouter/openai/gpt-6-astra-pro'
