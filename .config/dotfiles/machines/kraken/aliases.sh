@@ -10,7 +10,18 @@ alias astra='opencode --model openrouter/openai/gpt-6-astra-pro'
 alias gemini-flash='gemini --model gemini-3-flash-preview'
 alias gemini-pro='gemini --model gemini-3-pro-preview'
 
-alias claude='command claude --model claude-opus-5-5 --settings ~/.claude/contexts/kraken/settings.json'
+# --settings for every kraken launcher: the kraken context plus the project's own autoMemoryDirectory
+# (main checkout root, then $PWD), since --settings outranks .claude/settings.local.json.
+_claude_settings() {
+    local ctx=~/.claude/contexts/kraken/settings.json root dir= f
+    root=$(command git rev-parse --path-format=absolute --git-common-dir 2>/dev/null) && root=${root%/.git}
+    for f in ${root:+"$root/.claude/settings.local.json"} "$PWD/.claude/settings.local.json"; do
+        dir=$(command jq -r '.autoMemoryDirectory // empty' "$f" 2>/dev/null) && [ -n "$dir" ] && break
+    done
+    if [ -n "$dir" ]; then command jq -c --arg d "$dir" '. + {autoMemoryDirectory: $d}' "$ctx"
+    else printf '%s\n' "$ctx"; fi
+}
+alias claude='command claude --model claude-opus-5-5 --settings "$(_claude_settings)"'
 alias claude-haiku='claude --model claude-haiku-4-5'
 alias claude-sonnet='claude --model claude-sonnet-4-6'
 
