@@ -3,8 +3,20 @@ alias pony='echo   "channel ponytail: @/Users/creid/charlesreid1/ponytail/skills
 alias deslop='echo "use deslop: @/Users/creid/charlesreid1/deslop/SKILL.md"'
 alias qedit='echo  "use deslop: @/Users/creid/charlesreid1/deslop/qedit/SKILL.md"'
 
+# --settings for every natty launcher: the natera context plus the project's own autoMemoryDirectory
+# (main checkout root, then $PWD), since --settings outranks .claude/settings.local.json.
+_claude_settings() {
+    local ctx=~/.claude/contexts/natera/settings.json root dir= f
+    root=$(command git rev-parse --path-format=absolute --git-common-dir 2>/dev/null) && root=${root%/.git}
+    for f in ${root:+"$root/.claude/settings.local.json"} "$PWD/.claude/settings.local.json"; do
+        dir=$(command jq -r '.autoMemoryDirectory // empty' "$f" 2>/dev/null) && [ -n "$dir" ] && break
+    done
+    if [ -n "$dir" ]; then command jq -c --arg d "$dir" '. + {autoMemoryDirectory: $d}' "$ctx"
+    else printf '%s\n' "$ctx"; fi
+}
+
 # Corporate AI tools (formerly on natera).
-alias aws-claude="echo 'use claude-aws' && ANTHROPIC_MODEL='us.anthropic.claude-opus-5-5[1m]' aws-vault exec claude -- claude --settings ~/.claude/contexts/natera/settings.json"
+alias aws-claude="echo 'use claude-aws' && ANTHROPIC_MODEL='us.anthropic.claude-opus-5-5[1m]' aws-vault exec claude -- claude --settings \"\$(_claude_settings)\""
 
 # New sessions use Opus 5.5; --resume/--continue reuse the transcript's model.
 unalias claude 2>/dev/null
@@ -44,17 +56,17 @@ claude() {
     fi
     # aws-vault refuses to nest; reuse this profile's creds when already inside it.
     if [ "$AWS_VAULT" = claude ]; then
-        ANTHROPIC_MODEL="$model" command claude --settings ~/.claude/contexts/natera/settings.json "$@"
+        ANTHROPIC_MODEL="$model" command claude --settings "$(_claude_settings)" "$@"
     else
-        ANTHROPIC_MODEL="$model" env -u AWS_VAULT aws-vault exec claude -- claude --settings ~/.claude/contexts/natera/settings.json "$@"
+        ANTHROPIC_MODEL="$model" env -u AWS_VAULT aws-vault exec claude -- claude --settings "$(_claude_settings)" "$@"
     fi
 }
 alias claude-aws="claude"
-alias claude-opus="ANTHROPIC_MODEL='us.anthropic.claude-opus-5-5[1m]' aws-vault exec claude -- claude --settings ~/.claude/contexts/natera/settings.json"
-alias claude55="ANTHROPIC_MODEL='us.anthropic.claude-opus-5-5[1m]' aws-vault exec claude -- claude --settings ~/.claude/contexts/natera/settings.json"
-alias claude47="ANTHROPIC_MODEL='us.anthropic.claude-opus-4-7' aws-vault exec claude -- claude --settings ~/.claude/contexts/natera/settings.json"
-alias claude-sonnet="ANTHROPIC_MODEL='global.anthropic.claude-sonnet-4-6' aws-vault exec claude -- claude --settings ~/.claude/contexts/natera/settings.json"
-alias fable="ANTHROPIC_MODEL='global.anthropic.claude-fable-5-2' aws-vault exec claude -- claude --settings ~/.claude/contexts/natera/settings.json"
+alias claude-opus="ANTHROPIC_MODEL='us.anthropic.claude-opus-5-5[1m]' aws-vault exec claude -- claude --settings \"\$(_claude_settings)\""
+alias claude55="ANTHROPIC_MODEL='us.anthropic.claude-opus-5-5[1m]' aws-vault exec claude -- claude --settings \"\$(_claude_settings)\""
+alias claude47="ANTHROPIC_MODEL='us.anthropic.claude-opus-4-7' aws-vault exec claude -- claude --settings \"\$(_claude_settings)\""
+alias claude-sonnet="ANTHROPIC_MODEL='global.anthropic.claude-sonnet-4-6' aws-vault exec claude -- claude --settings \"\$(_claude_settings)\""
+alias fable="ANTHROPIC_MODEL='global.anthropic.claude-fable-5-2' aws-vault exec claude -- claude --settings \"\$(_claude_settings)\""
 alias c55='claude55'
 alias cc55='claude55'
 
