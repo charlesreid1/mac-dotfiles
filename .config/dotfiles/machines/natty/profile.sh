@@ -32,6 +32,8 @@ export AWS_REGION=us-west-2
 export ANTHROPIC_SMALL_FAST_MODEL_AWS_REGION=us-west-2
 export AWS_PROFILE="claude"
 export CMUX_CLAUDE_HOOKS_DISABLED=1
+# Exit hint prints "claude --resume <id>"; the claude launcher adds --settings and the model.
+export CLAUDE_CODE_RESUME_HINT_COMMAND=claude
 # Thinking depth/output length: effortLevel in ~/.claude/settings.json.
 
 # Natera Synapse (optional local secret)
