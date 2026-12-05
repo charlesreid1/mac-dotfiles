@@ -142,14 +142,10 @@ Claude Code loads.
 This repo's part:
 
 * `.config/dotfiles/machines/<profile>/aliases.sh` has the `claude` launchers.
-  Each passes `--settings "$(_claude_settings)"`, the path of a file that
-  `_claude_settings` writes under `~/.claude/cache/launch-settings/`. The file
-  holds the machine's dot-claude context (natty's launchers use
-  `contexts/natera`, kraken's `claude` alias uses `contexts/kraken`), the
-  project's own `autoMemoryDirectory`, and the spinner verbs from
-  `~/.claude/bin/claude-config verbs`. Claude Code layers the file over the
-  shared settings. A session started another way (`command claude`, an IDE)
-  skips the context's settings and shows the built-in spinner verbs.
+  Each passes `--settings "$(_claude_settings)"`, and `_claude_settings` runs
+  `~/.claude/bin/claude-config settings --run`, which prints the path of the
+  machine's settings file. A session started another way (`command claude`,
+  an IDE) skips that settings file.
 * `.config/dotfiles/machines/<profile>/profile.sh` exports what Claude Code
   needs at startup: natty's `AWS_PROFILE` for Bedrock, and any variable that a
   dot-claude MCP manifest references as `${VAR}`.

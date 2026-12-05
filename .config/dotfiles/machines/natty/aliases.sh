@@ -3,21 +3,8 @@ alias pony='echo   "channel ponytail: @/Users/creid/charlesreid1/ponytail/skills
 alias deslop='echo "use deslop: @/Users/creid/charlesreid1/deslop/SKILL.md"'
 alias qedit='echo  "use deslop: @/Users/creid/charlesreid1/deslop/qedit/SKILL.md"'
 
-# --settings for every natty launcher: one file per memory store holding the natera context, the project's
-# own autoMemoryDirectory (main checkout root, then $PWD), and the spinner verbs from `claude-config verbs natera`.
-_claude_settings() {
-    local ctx=~/.claude/contexts/natera/settings.json root dir= f out
-    root=$(command git rev-parse --path-format=absolute --git-common-dir 2>/dev/null) && root=${root%/.git}
-    for f in ${root:+"$root/.claude/settings.local.json"} "$PWD/.claude/settings.local.json"; do
-        dir=$(command jq -r '.autoMemoryDirectory // empty' "$f" 2>/dev/null) && [ -n "$dir" ] && break
-    done
-    out=~/.claude/cache/launch-settings/settings${dir//[^a-zA-Z0-9]/-}.json
-    command mkdir -p "${out%/*}"
-    ~/.claude/bin/claude-config verbs natera | command jq -c --arg d "$dir" --slurpfile v /dev/stdin '
-        . + (if $d == "" then {} else {autoMemoryDirectory: $d} end)
-          + (if $v[0] then {spinnerVerbs: $v[0]} else {} end)' "$ctx" > "$out.$$" &&
-        command mv "$out.$$" "$out" && printf '%s\n' "$out"
-}
+# --settings for every natty launcher; dot-claude's claude-config builds the file.
+_claude_settings() { ~/.claude/bin/claude-config settings --run; }
 
 # Corporate AI tools (formerly on natera).
 alias aws-claude="echo 'use claude-aws' && ANTHROPIC_MODEL='us.anthropic.claude-opus-5-5[1m]' aws-vault exec claude -- claude --settings \"\$(_claude_settings)\""
@@ -44,7 +31,6 @@ _claude_session_model() {
     esac
     printf '%s\n' "$m"
 }
-# Natera context: settings from ~/.claude/contexts/natera (dot-claude repo).
 claude() {
     local model="us.anthropic.claude-opus-5-5[1m]" mode= sid= prev= a m
     for a in "$@"; do
