@@ -10,8 +10,21 @@ alias astra='opencode --model openrouter/openai/gpt-6-astra-pro'
 alias gemini-flash='gemini --model gemini-3-flash-preview'
 alias gemini-pro='gemini --model gemini-3-pro-preview'
 
-# --settings for every kraken launcher; dot-claude's claude-config builds the file.
-_claude_settings() { ~/.claude/bin/claude-config settings --run; }
+# --settings for every kraken launcher: one file per memory store holding the kraken context, the project's
+# own autoMemoryDirectory (main checkout root, then $PWD), and the spinner verbs from `claude-config verbs`.
+_claude_settings() {
+    local ctx=~/.claude/contexts/kraken/settings.json root dir= f out
+    root=$(command git rev-parse --path-format=absolute --git-common-dir 2>/dev/null) && root=${root%/.git}
+    for f in ${root:+"$root/.claude/settings.local.json"} "$PWD/.claude/settings.local.json"; do
+        dir=$(command jq -r '.autoMemoryDirectory // empty' "$f" 2>/dev/null) && [ -n "$dir" ] && break
+    done
+    out=~/.claude/cache/launch-settings/settings${dir//[^a-zA-Z0-9]/-}.json
+    command mkdir -p "${out%/*}"
+    ~/.claude/bin/claude-config verbs | command jq -c --arg d "$dir" --slurpfile v /dev/stdin '
+        . + (if $d == "" then {} else {autoMemoryDirectory: $d} end)
+          + (if $v[0] then {spinnerVerbs: $v[0]} else {} end)' "$ctx" > "$out.$$" &&
+        command mv "$out.$$" "$out" && printf '%s\n' "$out"
+}
 alias claude='command claude --model claude-opus-5-5 --settings "$(_claude_settings)"'
 alias claude-haiku='claude --model claude-haiku-4-5'
 alias claude-sonnet='claude --model claude-sonnet-4-6'
