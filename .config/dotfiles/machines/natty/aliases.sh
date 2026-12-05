@@ -3,16 +3,20 @@ alias pony='echo   "channel ponytail: @/Users/creid/charlesreid1/ponytail/skills
 alias deslop='echo "use deslop: @/Users/creid/charlesreid1/deslop/SKILL.md"'
 alias qedit='echo  "use deslop: @/Users/creid/charlesreid1/deslop/qedit/SKILL.md"'
 
-# --settings for every natty launcher: the natera context plus the project's own autoMemoryDirectory
-# (main checkout root, then $PWD), since --settings outranks .claude/settings.local.json.
+# --settings for every natty launcher: one file per memory store holding the natera context, the project's
+# own autoMemoryDirectory (main checkout root, then $PWD), and the spinner verbs from `claude-config verbs natera`.
 _claude_settings() {
-    local ctx=~/.claude/contexts/natera/settings.json root dir= f
+    local ctx=~/.claude/contexts/natera/settings.json root dir= f out
     root=$(command git rev-parse --path-format=absolute --git-common-dir 2>/dev/null) && root=${root%/.git}
     for f in ${root:+"$root/.claude/settings.local.json"} "$PWD/.claude/settings.local.json"; do
         dir=$(command jq -r '.autoMemoryDirectory // empty' "$f" 2>/dev/null) && [ -n "$dir" ] && break
     done
-    if [ -n "$dir" ]; then command jq -c --arg d "$dir" '. + {autoMemoryDirectory: $d}' "$ctx"
-    else printf '%s\n' "$ctx"; fi
+    out=~/.claude/cache/launch-settings/settings${dir//[^a-zA-Z0-9]/-}.json
+    command mkdir -p "${out%/*}"
+    ~/.claude/bin/claude-config verbs natera | command jq -c --arg d "$dir" --slurpfile v /dev/stdin '
+        . + (if $d == "" then {} else {autoMemoryDirectory: $d} end)
+          + (if $v[0] then {spinnerVerbs: $v[0]} else {} end)' "$ctx" > "$out.$$" &&
+        command mv "$out.$$" "$out" && printf '%s\n' "$out"
 }
 
 # Corporate AI tools (formerly on natera).
