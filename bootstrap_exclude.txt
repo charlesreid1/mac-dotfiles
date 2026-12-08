@@ -15,6 +15,7 @@ bootstrap.sh
 bootstrap_exclude.txt
 brew_install.sh
 diff_dotfiles.sh
+disable_smartquotes.sh
 go_install.sh
 go_setup.sh
 herdr_install.sh
