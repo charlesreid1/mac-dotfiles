@@ -17,6 +17,8 @@ export OKTA_AWSCLI_WRITE_AWS_CREDENTIALS="true"
 export AWS_VAULT_BACKEND=file
 export AWS_VAULT_PROMPT=terminal
 export AWS_VAULT_KEYCHAIN_NAME="login"
+# One SSO browser login at a time; other aws-vault calls wait for it and reuse the cached token.
+export AWS_VAULT_PARALLEL_SAFE=true
 # AWS_VAULT_FILE_PASSPHRASE belongs in ~/.extra (mode 600), not this repo.
 
 # Natera Netskope
