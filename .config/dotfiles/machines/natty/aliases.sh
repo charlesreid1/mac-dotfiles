@@ -75,10 +75,10 @@ alias c55='claude55'
 alias cc55='claude55'
 
 # Model config/standalone launch behavior retained from natera.
-alias opencode="OPENCODE_CONFIG_CONTENT='{\"model\":\"amazon-bedrock/us.anthropic.claude-opus-5-5\"}' aws-vault exec claude -- opencode --standalone"
+alias opencode="OPENCODE_CONFIG_CONTENT='{\"model\":\"amazon-bedrock/us.anthropic.claude-opus-5-5\"}' aws-vault exec --prompt=osascript --ecs-server claude -- opencode --standalone"
 alias opencode-claude="opencode"
 alias opencode-opus="opencode"
-alias opencode-sonnet="OPENCODE_CONFIG_CONTENT='{\"model\":\"amazon-bedrock/global.anthropic.claude-sonnet-5-5\"}' aws-vault exec claude -- opencode --standalone"
+alias opencode-sonnet="OPENCODE_CONFIG_CONTENT='{\"model\":\"amazon-bedrock/global.anthropic.claude-sonnet-5-5\"}' aws-vault exec --prompt=osascript --ecs-server claude -- opencode --standalone"
 
 # Backwards compatibility
 alias aws-opencode="opencode"
